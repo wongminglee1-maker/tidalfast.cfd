@@ -1,0 +1,54 @@
+---
+import { brandInfo, footerGroups, officialEntries } from '../data/brand';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand-link" href="/">
+          <img
+            class="brand-logo"
+            src={brandInfo.logoPath}
+            alt="潮汐 Tidal 徽标"
+            width="34"
+            height="34"
+            loading="lazy"
+          />
+          <span class="brand-wordmark">
+            <span class="brand-name">潮汐 Tidal</span>
+            <span class="brand-sub">Tidal 潮汐加速</span>
+          </span>
+        </a>
+        <p class="footer-brand-desc">{brandInfo.disambiguationNotice}</p>
+        <p class="footer-brand-desc" style="margin-top: 8px;">
+          官方业务控制台：
+          <a href={officialEntries.mainPortalUrl} target="_blank" rel="noopener noreferrer">
+            tidalfast.com
+          </a>
+          <br />
+          官方客服邮箱：
+          <a href={`mailto:${brandInfo.supportEmail}`}>{brandInfo.supportEmail}</a>
+        </p>
+      </div>
+
+      {footerGroups.map((group) => (
+        <div>
+          <h2 class="footer-group-title">{group.title}</h2>
+          <ul class="footer-links">
+            {group.links.map((link) => (
+              <li>
+                <a href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="footer-bottom">
+      <span>{brandInfo.copyright}</span>
+      <span>产品参数与条款以 tidalfast.com 控制台实时发布为准</span>
+    </div>
+  </div>
+</footer>

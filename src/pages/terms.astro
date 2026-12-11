@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { brandInfo, officialEntries } from '../data/brand';
+import { buildBreadcrumbJsonLd, pageSeoMap } from '../data/seo';
+
+const meta = pageSeoMap.terms;
+const breadcrumbItems = [
+  { name: '首页', path: '/' },
+  { name: '服务条款', path: '/terms/' }
+];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.path}
+  noindex={true}
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbItems)]}
+>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="card">
+        <span class="section-eyebrow">法务与合规</span>
+        <h1>服务条款说明</h1>
+        <p style="color: var(--text-muted);">官方版本生效日期：{brandInfo.legalEffectiveDate}</p>
+        <p>
+          使用潮汐 Tidal 提供的网络连接加速服务，即表示您同意遵守所在地适用法律法规及官方《服务条款》所规定的账户安全、流量合理使用与合规访问边界。
+        </p>
+        <p>
+          本站（tidalfast.cfd）展示的产品规格、套餐价格与周期方案均参考潮汐官方控制台公布数据；具体订单结算规则、退款细则及争议解决条款，请以官方业务入口（tidalfast.com）当前生效的《服务条款》全文为准。
+        </p>
+        <div class="notice-box" style="margin-bottom: 20px;">
+          本站服务条款摘要页暂设为 <code>noindex</code>，待品牌方补充适用域名的正式法务文本后同步更新。
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a class="btn btn-primary" href={officialEntries.tosUrl} target="_blank" rel="noopener noreferrer">
+            查阅 tidalfast.com 官方服务条款原文
+          </a>
+          <a class="btn btn-secondary" href="/support/">前往客服支持中心</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

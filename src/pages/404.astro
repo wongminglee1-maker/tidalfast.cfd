@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)｜潮汐 Tidal 官网"
+  description="抱歉，您访问的页面不存在或已迁移。请返回潮汐 Tidal 官网首页浏览服务、套餐或官方知识中心。"
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container">
+      <div class="card" style="max-width: 680px; margin-inline: auto; text-align: center; padding: 44px 28px;">
+        <span class="section-eyebrow">404 Not Found</span>
+        <h1>您访问的页面未找到</h1>
+        <p style="color: var(--text-muted); margin-bottom: 24px;">
+          该地址可能输入有误、已被移除或尚未发布。您可以通过下方官方导航返回首页或浏览核心版块。
+        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+          <a class="btn btn-primary" href="/">返回潮汐官网首页</a>
+          <a class="btn btn-secondary" href="/pricing/">查看套餐价格</a>
+          <a class="btn btn-secondary" href="/guides/">进入官方知识中心</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

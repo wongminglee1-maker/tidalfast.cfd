@@ -1,0 +1,45 @@
+:root {
+  /* Official Tidal Brand Colors (Verified from tidalfast.com) */
+  --tidal-primary: #0d74ce;
+  --tidal-primary-hover: #113264;
+  --tidal-panel-blue: #1565ad;
+  --tidal-panel-dark: #0f4c84;
+  --tidal-blue-tint-1: #fbfdff;
+  --tidal-blue-tint-2: #f4faff;
+  --tidal-blue-tint-3: #e6f4fe;
+  --tidal-blue-tint-4: #d5efff;
+  --tidal-blue-border: #acd8fc;
+
+  /* Neutrals & Surfaces */
+  --bg-page: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-muted: #edf1f5;
+  --text-main: #202020;
+  --text-secondary: #475569;
+  --text-muted: #5b6470;
+  --border-subtle: #d9e1ea;
+  --border-strong: #b9c6d4;
+
+  /* Status & Accents */
+  --accent-badge: #ce2c31;
+  --accent-success: #247455;
+  --accent-success-bg: #e8f4ed;
+  --accent-warning: #8f4f00;
+  --accent-warning-bg: #fff4d6;
+
+  /* Typography */
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-card: 0 2px 10px rgba(17, 50, 100, 0.05);
+  --shadow-elevated: 0 10px 28px rgba(17, 50, 100, 0.09);
+
+  /* Layout */
+  --container-max: 1180px;
+  --header-height: 68px;
+}

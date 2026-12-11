@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import PricingSection from '../components/PricingSection.astro';
+import { buyingGuideReasons, officialEntries } from '../data/brand';
+import { buildBreadcrumbJsonLd, pageSeoMap } from '../data/seo';
+
+const meta = pageSeoMap.pricing;
+const breadcrumbItems = [
+  { name: '首页', path: '/' },
+  { name: '套餐价格', path: '/pricing/' }
+];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.path}
+  currentPath={meta.path}
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbItems)]}
+>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="section" style="padding-top: 20px; padding-bottom: 24px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 0;">
+        <span class="section-eyebrow">资费透明中心</span>
+        <h1>潮汐 Tidal 官方套餐价格、永久流量包与成本对比</h1>
+        <p class="section-lead">
+          完整公开潮汐 Air、Plus、Pro 周期订阅（月付、季付、年付、两年付、三年付）及 128G / 256G / 512G 永久流量包真实规格与每 GB 核算基准。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <PricingSection showExtendedAnalysis={true} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">选型参考</span>
+        <h2>{buyingGuideReasons.heading}</h2>
+      </div>
+      <div class="grid-2" style="margin-bottom: 24px;">
+        {buyingGuideReasons.points.map((pt) => (
+          <article class="card">
+            <h3 style="font-size: 17px; margin-bottom: 8px;">{pt.title}</h3>
+            <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0;">{pt.detail}</p>
+          </article>
+        ))}
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a class="btn btn-primary" href={officialEntries.purchaseUrl} target="_blank" rel="noopener noreferrer">
+          前往官方控制台购买
+        </a>
+        <a class="btn btn-secondary" href="/guides/value-airport/">阅读《性价比机场选择指南》计算详情</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

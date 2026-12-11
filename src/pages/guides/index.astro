@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { officialArticles } from '../../data/articles';
+import { buildBreadcrumbJsonLd, pageSeoMap } from '../../data/seo';
+
+const meta = pageSeoMap.guides;
+const breadcrumbItems = [
+  { name: '首页', path: '/' },
+  { name: '官方指南', path: '/guides/' }
+];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.path}
+  currentPath={meta.path}
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbItems)]}
+>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">第一方原创知识库</span>
+        <h1>潮汐 Tidal 官方知识中心与网络使用指南</h1>
+        <p class="section-lead">
+          所有文章均由潮汐 Tidal 官方编辑团队基于真实产品事实与网络工程常识撰写，拒绝第三方拼凑排行与夸大营销，帮助用户系统掌握选型方法与日常配置逻辑。
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {officialArticles.map((article) => (
+          <article class="article-card">
+            <img
+              class="article-card-thumb"
+              src={article.diagram.src}
+              alt={article.diagram.alt}
+              width="800"
+              height="420"
+              loading="lazy"
+            />
+            <div class="article-card-body">
+              <span class="article-category">{article.category}</span>
+              <h2 style="font-size: 19px; line-height: 1.4; margin-bottom: 10px;">
+                <a href={article.url}>{article.title}</a>
+              </h2>
+              <p>{article.summary}</p>
+              <div class="tag-row" style="margin-bottom: 12px;">
+                {article.keywords.slice(0, 3).map((kw) => (
+                  <span class="tag-pill">{kw}</span>
+                ))}
+              </div>
+              <div class="article-card-footer">
+                <span>发布：{article.publishedAt}</span>
+                <a href={article.url}>阅读全文 →</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

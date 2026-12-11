@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title-5 desc-5">
+  <title id="title-5">网络加速服务选择因素对比图</title>
+  <desc id="desc-5">对比日常轻量、办公与AI工具、家庭多设备及低频备用四类场景在流量配额、带宽需求与设备数上的选型参考</desc>
+  <rect width="800" height="420" rx="16" fill="#f5f7fa"/>
+  <rect x="24" y="24" width="752" height="372" rx="12" fill="#ffffff" stroke="#d9e1ea" stroke-width="1.5"/>
+  <text x="52" y="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#113264">不同应用场景下的网络加速选型参照</text>
+  <text x="52" y="88" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">结合潮汐 Tidal 已确认的产品规格，匹配自身流量消耗、速率要求与同时在线终端数</text>
+
+  <rect x="52" y="114" width="696" height="40" rx="6" fill="#1565ad"/>
+  <text x="72" y="139" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#ffffff">使用场景</text>
+  <text x="242" y="139" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#ffffff">月度流量特征</text>
+  <text x="410" y="139" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#ffffff">速率与设备需求</text>
+  <text x="598" y="139" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#ffffff">潮汐参考方案</text>
+
+  <rect x="52" y="162" width="696" height="50" rx="6" fill="#f4faff" stroke="#d9e1ea"/>
+  <text x="72" y="192" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#113264">日常浏览与轻度 AI</text>
+  <text x="242" y="192" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#202020">100 GB / 月以内</text>
+  <text x="410" y="192" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">100 Mbps · 3 台设备</text>
+  <text x="598" y="192" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0d74ce">Air 套餐</text>
+
+  <rect x="52" y="220" width="696" height="50" rx="6" fill="#ffffff" stroke="#acd8fc"/>
+  <text x="72" y="250" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#113264">办公协同与常态影音</text>
+  <text x="242" y="250" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#202020">300 GB / 月</text>
+  <text x="410" y="250" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">500 Mbps · 8 台设备</text>
+  <text x="598" y="250" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0d74ce">Plus 套餐</text>
+
+  <rect x="52" y="278" width="696" height="50" rx="6" fill="#f4faff" stroke="#d9e1ea"/>
+  <text x="72" y="308" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#113264">家庭共享与高频研发</text>
+  <text x="242" y="308" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#202020">1 TB / 月</text>
+  <text x="410" y="308" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">不限速 · 不限设备数</text>
+  <text x="598" y="308" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0d74ce">Pro 套餐</text>
+
+  <rect x="52" y="336" width="696" height="44" rx="6" fill="#edf1f5"/>
+  <text x="72" y="363" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#113264">间歇备用与周期差旅</text>
+  <text x="242" y="363" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#202020">128G / 256G / 512G</text>
+  <text x="410" y="363" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">不限速 · 用完前有效</text>
+  <text x="598" y="363" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0d74ce">永久流量包</text>
+</svg>

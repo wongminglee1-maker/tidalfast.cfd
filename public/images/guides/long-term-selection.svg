@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title-1 desc-1">
+  <title id="title-1">长期网络服务选择因素示意图</title>
+  <desc id="desc-1">从传输线路架构、套餐计费透明度、多端兼容维护与官方支持通道四个维度评估长期网络服务</desc>
+  <rect width="800" height="420" rx="16" fill="#f5f7fa"/>
+  <rect x="24" y="24" width="752" height="372" rx="12" fill="#ffffff" stroke="#d9e1ea" stroke-width="1.5"/>
+  <text x="52" y="66" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#113264">长期网络服务评估四维模型</text>
+  <text x="52" y="92" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">避免仅以宣传年限或单次低价作判断，应综合以下四个可核实维度进行评估</text>
+
+  <rect x="52" y="122" width="332" height="114" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <circle cx="84" cy="154" r="16" fill="#1565ad"/>
+  <text x="84" y="159" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">01</text>
+  <text x="112" y="159" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#113264">传输线路与跨境调度</text>
+  <text x="68" y="190" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#202020">关注专线接入架构、跨境出口冗余</text>
+  <text x="68" y="212" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">及高峰时段连续使用的负载适应力</text>
+
+  <rect x="416" y="122" width="332" height="114" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <circle cx="448" cy="154" r="16" fill="#0d74ce"/>
+  <text x="448" y="159" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">02</text>
+  <text x="476" y="159" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#113264">计费结构与条款透明</text>
+  <text x="432" y="190" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#202020">明确流量额度、速率边界与设备上限</text>
+  <text x="432" y="212" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">公开服务条款及清晰的使用周期规则</text>
+
+  <rect x="52" y="256" width="332" height="114" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <circle cx="84" cy="288" r="16" fill="#0d74ce"/>
+  <text x="84" y="293" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">03</text>
+  <text x="112" y="293" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#113264">客户端更新与协议维护</text>
+  <text x="68" y="324" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#202020">查看桌面端与移动端持续版本维护</text>
+  <text x="68" y="346" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">及加密传输协议的现代兼容性支持</text>
+
+  <rect x="416" y="256" width="332" height="114" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <circle cx="448" cy="288" r="16" fill="#1565ad"/>
+  <text x="448" y="293" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">04</text>
+  <text x="476" y="293" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#113264">官方入口与售后支持</text>
+  <text x="432" y="324" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#202020">具备可验证的官网文档、工单系统</text>
+  <text x="432" y="346" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">及明确官方支持邮箱与客服响应机制</text>
+</svg>

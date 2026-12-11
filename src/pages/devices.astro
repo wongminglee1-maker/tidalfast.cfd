@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { clientDownloadOverview } from '../data/devices';
+import { buildBreadcrumbJsonLd, pageSeoMap } from '../data/seo';
+
+const meta = pageSeoMap.devices;
+const breadcrumbItems = [
+  { name: '首页', path: '/' },
+  { name: '设备与客户端', path: '/devices/' }
+];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.path}
+  currentPath={meta.path}
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbItems)]}
+>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">客户端版本 {clientDownloadOverview.officialVersion}</span>
+        <h1>潮汐客户端下载与多终端设备兼容性说明</h1>
+        <p class="section-lead">{clientDownloadOverview.intro}</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 28px;">
+        {clientDownloadOverview.platforms.map((pf) => (
+          <article class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+              <h2 style="font-size: 19px; margin-bottom: 0;">{pf.platform}</h2>
+              <span class={`status-pill ${pf.status === 'available' ? 'is-ok' : 'is-dev'}`}>
+                {pf.statusBadge}
+              </span>
+            </div>
+            <p style="font-size: 14px; font-weight: 600; color: var(--tidal-primary); margin-bottom: 8px;">
+              {pf.clientName}
+            </p>
+            <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 0;">{pf.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 28px;">
+        <article class="card">
+          <h2 style="font-size: 20px; margin-bottom: 10px;">{clientDownloadOverview.compatibleImportNote.title}</h2>
+          <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0;">
+            {clientDownloadOverview.compatibleImportNote.summary}
+          </p>
+        </article>
+        <article class="card">
+          <h2 style="font-size: 20px; margin-bottom: 10px;">各套餐同时在线设备数量规则</h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+            {clientDownloadOverview.deviceLimitsSummary.map((item) => (
+              <li style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; font-size: 14.5px;">
+                <strong>{item.plan}：</strong>{item.limit}
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a
+          class="btn btn-primary"
+          href={clientDownloadOverview.officialDownloadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          前往官方下载页获取客户端
+        </a>
+        <a class="btn btn-secondary" href="/guides/network-navigation/">查看官网入口与导航说明</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

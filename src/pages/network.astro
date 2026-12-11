@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { networkServiceOverview, nodeRegionsOverview, speedtestTransparency } from '../data/network';
+import { buildBreadcrumbJsonLd, pageSeoMap } from '../data/seo';
+
+const meta = pageSeoMap.network;
+const breadcrumbItems = [
+  { name: '首页', path: '/' },
+  { name: '网络服务', path: '/network/' }
+];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.path}
+  currentPath={meta.path}
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbItems)]}
+>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">线路与传输协议</span>
+        <h1>潮汐 IEPL 专线、AnyTLS 加密与国际网络线路服务</h1>
+        <p class="section-lead">{networkServiceOverview.intro}</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 32px;">
+        {networkServiceOverview.ieplPoints.map((pt) => (
+          <article class="card">
+            <h2 style="font-size: 20px; margin-bottom: 10px;">{pt.title}</h2>
+            <p style="font-size: 15px; color: var(--text-secondary); margin-bottom: 0;">{pt.content}</p>
+          </article>
+        ))}
+      </div>
+
+      <div id="regions" style="margin-bottom: 36px;">
+        <h2 style="margin-bottom: 10px;">{nodeRegionsOverview.heading}</h2>
+        <p class="section-lead" style="margin-bottom: 20px;">{nodeRegionsOverview.intro}</p>
+        <div class="grid-5" style="margin-bottom: 20px;">
+          {nodeRegionsOverview.regions.map((region) => (
+            <article class="card" style="padding: 18px;">
+              <span class="tag-pill" style="margin-bottom: 8px; display: inline-block;">{region.areaLabel}</span>
+              <h3 style="font-size: 18px; margin-bottom: 4px;">
+                {region.nameZh} <span style="font-size: 13px; color: var(--text-muted);">{region.nameEn}</span>
+              </h3>
+              <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 0;">{region.typicalUse}</p>
+            </article>
+          ))}
+        </div>
+        <div class="notice-box">{nodeRegionsOverview.honestyNotice}</div>
+      </div>
+
+      <div>
+        <h2 style="margin-bottom: 10px;">{speedtestTransparency.heading}</h2>
+        <p class="section-lead" style="margin-bottom: 20px;">{speedtestTransparency.summary}</p>
+        <div class="grid-3">
+          {speedtestTransparency.evaluationMetrics.map((m) => (
+            <article class="card">
+              <h3 style="font-size: 17px; margin-bottom: 8px;">{m.metric}</h3>
+              <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 0;">{m.explanation}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

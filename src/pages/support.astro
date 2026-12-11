@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { brandInfo, officialEntries, onboardingSteps } from '../data/brand';
+import { buildBreadcrumbJsonLd, pageSeoMap } from '../data/seo';
+
+const meta = pageSeoMap.support;
+const breadcrumbItems = [
+  { name: '首页', path: '/' },
+  { name: '客服支持', path: '/support/' }
+];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.path}
+  currentPath={meta.path}
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbItems)]}
+>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">官方服务通道</span>
+        <h1>潮汐官网入口、注册流程与官方客服支持</h1>
+        <p class="section-lead">
+          核对潮汐 Tidal 经过确认的官方业务控制台网址、在线工单方式与客服邮箱，谨防仿冒页面。
+        </p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 32px;">
+        <article class="card">
+          <h2 style="font-size: 20px; margin-bottom: 12px;">已核实的官方业务入口</h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; font-size: 14.5px;">
+            <li>
+              <strong>官方注册与登录控制台：</strong>
+              <a href={officialEntries.loginUrl} target="_blank" rel="noopener noreferrer">
+                {officialEntries.loginUrl}
+              </a>
+            </li>
+            <li>
+              <strong>套餐选购与续费入口：</strong>
+              <a href={officialEntries.purchaseUrl} target="_blank" rel="noopener noreferrer">
+                {officialEntries.purchaseUrl}
+              </a>
+            </li>
+            <li>
+              <strong>官方客户端下载中心：</strong>
+              <a href={officialEntries.downloadUrl} target="_blank" rel="noopener noreferrer">
+                {officialEntries.downloadUrl}
+              </a>
+            </li>
+            <li>
+              <strong>服务条款与隐私政策全文：</strong>
+              <a href={officialEntries.tosUrl} target="_blank" rel="noopener noreferrer">服务条款</a>
+              {' / '}
+              <a href={officialEntries.privacyUrl} target="_blank" rel="noopener noreferrer">隐私政策</a>
+            </li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2 style="font-size: 20px; margin-bottom: 12px;">官方客服与问题处理方式</h2>
+          <p style="font-size: 14.5px; color: var(--text-secondary);">
+            <strong>1. 控制台在线工单：</strong>
+            已注册用户可登录 <a href={officialEntries.loginUrl} target="_blank" rel="noopener noreferrer">官方控制台</a> 后在后台提交工单，便于技术支持团队直接核对订阅与账单状态。
+          </p>
+          <p style="font-size: 14.5px; color: var(--text-secondary);">
+            <strong>2. 官方支持邮箱：</strong>
+            涉及账号无法登录、合规咨询或使用反馈，可发送邮件至{' '}
+            <a href={`mailto:${brandInfo.supportEmail}`}>{brandInfo.supportEmail}</a>。
+          </p>
+          <div class="notice-box" style="margin-bottom: 0;">
+            当前官方公开页面未发布公开 Telegram 客服群组链接，请注意核实联系渠道，切勿向陌生人提供账号密码。
+          </div>
+        </article>
+      </div>
+
+      <div>
+        <h2 style="margin-bottom: 16px;">新用户四步快速接入流程</h2>
+        <div class="grid-4">
+          {onboardingSteps.map((st) => (
+            <article class="card">
+              <span class="advantage-index">{st.step}</span>
+              <h3 style="font-size: 17px; margin-bottom: 8px;">{st.title}</h3>
+              <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 0;">{st.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title-2 desc-2">
+  <title id="title-2">官网入口与服务导航结构图</title>
+  <desc id="desc-2">潮汐 Tidal 官方门户与控制台账号认证、套餐订阅、客户端下载及客服支持之间的标准服务导航关系</desc>
+  <rect width="800" height="420" rx="16" fill="#f5f7fa"/>
+  <rect x="24" y="24" width="752" height="372" rx="12" fill="#ffffff" stroke="#d9e1ea" stroke-width="1.5"/>
+  <text x="52" y="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#113264">潮汐 Tidal 官方服务入口与导航结构</text>
+  <text x="52" y="88" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">核对官方域名与功能分区，区分知识门户与账号业务控制台</text>
+
+  <rect x="240" y="114" width="320" height="66" rx="10" fill="#1565ad"/>
+  <text x="400" y="143" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="16" font-weight="700" fill="#ffffff">潮汐 Tidal 官方门户 (tidalfast.cfd)</text>
+  <text x="400" y="165" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#d5efff">产品资料 · 套餐说明 · 网络知识 · 官方入口核验</text>
+
+  <line x1="400" y1="180" x2="400" y2="210" stroke="#0d74ce" stroke-width="2"/>
+  <line x1="130" y1="210" x2="670" y2="210" stroke="#0d74ce" stroke-width="2"/>
+  <line x1="130" y1="210" x2="130" y2="236" stroke="#0d74ce" stroke-width="2"/>
+  <line x1="310" y1="210" x2="310" y2="236" stroke="#0d74ce" stroke-width="2"/>
+  <line x1="490" y1="210" x2="490" y2="236" stroke="#0d74ce" stroke-width="2"/>
+  <line x1="670" y1="210" x2="670" y2="236" stroke="#0d74ce" stroke-width="2"/>
+
+  <rect x="52" y="236" width="156" height="128" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <text x="130" y="266" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#113264">账号注册登录</text>
+  <text x="130" y="294" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">官方注册登录入口</text>
+  <text x="130" y="320" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">邮箱密码注册</text>
+  <text x="130" y="340" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">及授权登录入口</text>
+
+  <rect x="232" y="236" width="156" height="128" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <text x="310" y="266" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#113264">订阅选购中心</text>
+  <text x="310" y="294" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">/#/subscribe</text>
+  <text x="310" y="320" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">Air / Plus / Pro</text>
+  <text x="310" y="340" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">与永久流量包开通</text>
+
+  <rect x="412" y="236" width="156" height="128" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <text x="490" y="266" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#113264">客户端下载页</text>
+  <text x="490" y="294" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">/#/download</text>
+  <text x="490" y="320" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">Tidal 客户端 v3.0.7</text>
+  <text x="490" y="340" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">及 Clash Mi 导入</text>
+
+  <rect x="592" y="236" width="156" height="128" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <text x="670" y="266" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="15" font-weight="700" fill="#113264">官方客服支持</text>
+  <text x="670" y="294" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">控制台工单系统</text>
+  <text x="670" y="320" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">support@tidalfast.com</text>
+  <text x="670" y="340" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">核验渠道防仿冒</text>
+</svg>

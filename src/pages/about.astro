@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { aboutTidalSection, brandInfo, coreValues, fiveAdvantages } from '../data/brand';
+import { buildBreadcrumbJsonLd, buildOrganizationJsonLd, pageSeoMap } from '../data/seo';
+
+const meta = pageSeoMap.about;
+const breadcrumbItems = [
+  { name: '首页', path: '/' },
+  { name: '关于潮汐 Tidal', path: '/about/' }
+];
+---
+
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  canonicalPath={meta.path}
+  currentPath={meta.path}
+  jsonLd={[buildOrganizationJsonLd(), buildBreadcrumbJsonLd(breadcrumbItems)]}
+>
+  <Breadcrumb items={breadcrumbItems} />
+
+  <section class="section" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">第一方官方网站</span>
+        <h1>关于潮汐 Tidal（Tidal 潮汐加速）</h1>
+        <p class="section-lead">{brandInfo.positioning}</p>
+      </div>
+
+      <div class="notice-box" style="margin-bottom: 24px;">
+        <strong>品牌实体识别声明：</strong>
+        {brandInfo.disambiguationNotice}
+      </div>
+
+      <div class="card" style="margin-bottom: 28px;">
+        <h2 style="font-size: 22px; margin-bottom: 14px;">{aboutTidalSection.heading}</h2>
+        {aboutTidalSection.paragraphs.map((p, idx) => (
+          <p style={idx === aboutTidalSection.paragraphs.length - 1 ? 'margin-bottom: 0;' : undefined}>{p}</p>
+        ))}
+      </div>
+
+      <h2 style="margin-bottom: 16px;">核心价值与服务准则</h2>
+      <div class="grid-5" style="margin-bottom: 28px;">
+        {coreValues.map((val) => (
+          <div class="value-card">
+            <h3>{val.title}</h3>
+            <p>{val.summary}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 style="margin-bottom: 16px;">五大服务能力方向</h2>
+      <div class="grid-3">
+        {fiveAdvantages.map((adv) => (
+          <article class="card">
+            <span class="advantage-index">{adv.index}</span>
+            <h3 style="margin-bottom: 8px;">{adv.title}</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 0;">{adv.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

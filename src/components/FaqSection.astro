@@ -1,0 +1,39 @@
+---
+import { faqItems } from '../data/faq';
+
+export interface Props {
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  heading = '潮汐机场常见问题与官方解答',
+  intro = '以下汇总用户最关心的品牌定位、官网入口、产品资费、技术协议与客服支持等常见疑问。'
+} = Astro.props;
+---
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">常见问题 FAQ</span>
+      <h2>{heading}</h2>
+      <p class="section-lead">{intro}</p>
+    </div>
+
+    <div class="faq-list">
+      {faqItems.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary class="faq-summary">
+            <span>{item.question}</span>
+            <span class="faq-chevron" aria-hidden="true">▼</span>
+          </summary>
+          <div class="faq-answer">
+            {item.answerParagraphs.map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

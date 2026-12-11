@@ -1,0 +1,43 @@
+---
+import { officialArticles } from '../data/articles';
+---
+
+<section class="section" id="guides">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">官方知识中心</span>
+      <h2>潮汐 Tidal 官方网络知识中心</h2>
+      <p class="section-lead">
+        由潮汐 Tidal 官方整理的六篇原创专题指南，覆盖长期选型标准、官网入口核验、科学上网基础、VPN 协议区别与套餐流量成本核算。
+      </p>
+    </div>
+
+    <div class="grid-3">
+      {officialArticles.map((article) => (
+        <article class="article-card">
+          <img
+            class="article-card-thumb"
+            src={article.diagram.src}
+            alt={article.diagram.alt}
+            width="800"
+            height="420"
+            loading="lazy"
+          />
+          <div class="article-card-body">
+            <span class="article-category">{article.category}</span>
+            <h3>
+              <a href={article.url}>{article.title}</a>
+            </h3>
+            <p>{article.summary}</p>
+            <div class="article-card-footer">
+              <span>更新：{article.updatedAt}</span>
+              <a href={article.url} aria-label={`阅读全文：${article.title}`}>
+                阅读全文 →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

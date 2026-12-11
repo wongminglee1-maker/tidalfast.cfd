@@ -1,0 +1,375 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PricingSection from '../components/PricingSection.astro';
+import ReviewsFeedbackSection from '../components/ReviewsFeedbackSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import GuideCardsSection from '../components/GuideCardsSection.astro';
+import {
+  aboutTidalSection,
+  buyingGuideReasons,
+  coreValues,
+  fiveAdvantages,
+  homeHero,
+  officialEntries,
+  onboardingSteps,
+  usageScenarios,
+  vpnAcceleratorOverview
+} from '../data/brand';
+import { clientDownloadOverview } from '../data/devices';
+import { networkServiceOverview, nodeRegionsOverview, speedtestTransparency } from '../data/network';
+import { buildFaqJsonLd, buildOrganizationJsonLd, buildWebSiteJsonLd } from '../data/seo';
+
+const schemas = [buildOrganizationJsonLd(), buildWebSiteJsonLd(), buildFaqJsonLd()];
+---
+
+<BaseLayout
+  title={homeHero.seoTitle}
+  description={homeHero.metaDescription}
+  ogTitle={homeHero.ogTitle}
+  ogDescription={homeHero.ogDescription}
+  canonicalPath="/"
+  currentPath="/"
+  jsonLd={schemas}
+>
+  <!-- 模块02：品牌 Hero 首屏 -->
+  <section class="hero-wrapper">
+    <div class="container">
+      <div class="hero-panel">
+        <img
+          class="hero-wave-decor"
+          src="/brand/hero-wave-grid.svg"
+          alt=""
+          width="1440"
+          height="240"
+          aria-hidden="true"
+        />
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-slogan">{homeHero.slogan}</span>
+            <h1>{homeHero.h1}</h1>
+            <p class="hero-subtitle">{homeHero.subtitle}</p>
+            {homeHero.paragraphs.map((p) => (
+              <p>{p}</p>
+            ))}
+            <div class="hero-cta-row">
+              <a class="btn btn-white" href={homeHero.primaryCta.href}>
+                {homeHero.primaryCta.label}
+              </a>
+              <a class="btn btn-outline-white" href={homeHero.secondaryCta.href}>
+                {homeHero.secondaryCta.label}
+              </a>
+            </div>
+          </div>
+
+          <aside class="hero-summary-card" aria-label="潮汐核心产品参数摘要">
+            <div class="hero-summary-title">潮汐 Tidal 官方服务概览</div>
+            <ul class="hero-facts-list">
+              <li>
+                <strong>加密与线路方向</strong>
+                <span>确认支持 AnyTLS 加密技术 · IEPL 跨境专线规划</span>
+              </li>
+              <li>
+                <strong>周期订阅（Air / Plus / Pro）</strong>
+                <span>100GB / 300GB / 1TB 月流量 · 月付 ¥25 起（年付 ¥118.80 起）</span>
+              </li>
+              <li>
+                <strong>永久流量包（不限时）</strong>
+                <span>128G ¥69 · 256G ¥99 · 512G ¥159（用完前有效）</span>
+              </li>
+              <li>
+                <strong>官方客户端 v3.0.7</strong>
+                <span>Windows / macOS / Android / Linux（iOS 开发中）</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块03：品牌核心价值 -->
+  <section class="value-strip" aria-labelledby="core-values-heading">
+    <div class="container">
+      <h2 id="core-values-heading" class="sr-only">潮汐品牌核心价值</h2>
+      <div class="grid-5">
+        {coreValues.map((item) => (
+          <div class="value-card">
+            <h3>{item.title}</h3>
+            <p>{item.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块04：认识潮汐 Tidal -->
+  <section class="section section-surface" id="about-tidal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">品牌介绍</span>
+        <h2>{aboutTidalSection.heading}</h2>
+      </div>
+      <div class="card">
+        {aboutTidalSection.paragraphs.map((para, idx) => (
+          <p style={idx === aboutTidalSection.paragraphs.length - 1 ? 'margin-bottom: 0;' : undefined}>
+            {para}
+          </p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块05：潮汐五大核心优势 -->
+  <section class="section" id="advantages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">核心优势</span>
+        <h2>潮汐机场的核心服务优势</h2>
+        <p class="section-lead">
+          围绕底层线路架构、计费灵活性、主流 AI 办公场景与跨端软件支持五个方向构建长期服务能力。
+        </p>
+      </div>
+      <div class="grid-3">
+        {fiveAdvantages.map((adv) => (
+          <article class="card">
+            <span class="advantage-index">{adv.index}</span>
+            <h3 style="margin-bottom: 8px;">{adv.title}</h3>
+            <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0;">
+              {adv.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块06：网络线路服务中心 -->
+  <section class="section section-surface" id="network">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">网络与协议</span>
+        <h2>{networkServiceOverview.heading}</h2>
+        <p class="section-lead">{networkServiceOverview.intro}</p>
+      </div>
+      <div class="grid-3" style="margin-bottom: 20px;">
+        {networkServiceOverview.ieplPoints.map((pt) => (
+          <article class="card">
+            <h3 style="font-size: 18px; margin-bottom: 10px;">{pt.title}</h3>
+            <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0;">{pt.content}</p>
+          </article>
+        ))}
+      </div>
+      <div>
+        <a class="btn btn-secondary" href="/network/">查看完整 IEPL 专线与节点说明 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块07：节点地区展示 -->
+  <section class="section" id="regions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">地区方向覆盖</span>
+        <h2>{nodeRegionsOverview.heading}</h2>
+        <p class="section-lead">{nodeRegionsOverview.intro}</p>
+      </div>
+      <div class="grid-5" style="margin-bottom: 20px;">
+        {nodeRegionsOverview.regions.map((region) => (
+          <article class="card" style="padding: 18px;">
+            <span class="tag-pill" style="margin-bottom: 8px; display: inline-block;">{region.areaLabel}</span>
+            <h3 style="font-size: 18px; margin-bottom: 4px;">
+              {region.nameZh} <span style="font-size: 13px; color: var(--text-muted); font-weight: 500;">{region.nameEn}</span>
+            </h3>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin-bottom: 0;">{region.typicalUse}</p>
+          </article>
+        ))}
+      </div>
+      <div class="notice-box">{nodeRegionsOverview.honestyNotice}</div>
+    </div>
+  </section>
+
+  <!-- 模块08、09、10：官方套餐价格、选择指南与流量性价比分析 -->
+  <PricingSection showExtendedAnalysis={true} />
+
+  <!-- 模块11：VPN 网络加速服务 -->
+  <section class="section" id="vpn-service">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">VPN 与代理原理</span>
+        <h2>{vpnAcceleratorOverview.heading}</h2>
+      </div>
+      <div class="grid-2" style="align-items: start;">
+        <div class="card">
+          {vpnAcceleratorOverview.paragraphs.map((p, idx) => (
+            <p style={idx === vpnAcceleratorOverview.paragraphs.length - 1 ? 'margin-bottom: 0;' : undefined}>
+              {p}
+            </p>
+          ))}
+        </div>
+        <div class="card" style="background-color: var(--tidal-blue-tint-2);">
+          <h3 style="font-size: 18px; margin-bottom: 14px;">技术特性核实摘要</h3>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 14px;">
+            {vpnAcceleratorOverview.highlights.map((item) => (
+              <li style="border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">
+                <strong style="display: block; color: var(--tidal-primary-hover); font-size: 14px;">{item.label}</strong>
+                <span style="font-size: 14px; color: var(--text-secondary);">{item.value}</span>
+              </li>
+            ))}
+          </ul>
+          <div style="margin-top: 16px;">
+            <a href="/guides/vpn-accelerator/">阅读《VPN 加速器知识指南》全文 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块12：科学上网与网络使用场景 -->
+  <section class="section section-surface" id="scenarios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">应用场景</span>
+        <h2>潮汐 Tidal 的网络应用场景</h2>
+        <p class="section-lead">
+          满足人工智能工具、海外影音学习、远程办公、国际商务及日常网络连接等核心需求；具体平台访问体验同时受平台地区政策与账号状态影响。
+        </p>
+      </div>
+      <div class="grid-3">
+        {usageScenarios.map((sc) => (
+          <article class="card">
+            <h3 style="margin-bottom: 8px;">{sc.title}</h3>
+            <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 12px;">{sc.description}</p>
+            <div class="tag-row">
+              {sc.tags.map((tag) => (
+                <span class="tag-pill">{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块13：多端设备支持 -->
+  <section class="section" id="devices">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">多终端兼容</span>
+        <h2>{clientDownloadOverview.heading}</h2>
+        <p class="section-lead">{clientDownloadOverview.intro}</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 20px;">
+        {clientDownloadOverview.platforms.map((pf) => (
+          <article class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+              <h3 style="font-size: 17px; margin-bottom: 0;">{pf.platform}</h3>
+              <span class={`status-pill ${pf.status === 'available' ? 'is-ok' : 'is-dev'}`}>
+                {pf.statusBadge}
+              </span>
+            </div>
+            <p style="font-size: 13.5px; font-weight: 600; color: var(--tidal-primary); margin-bottom: 6px;">
+              {pf.clientName}
+            </p>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 0;">{pf.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="notice-box" style="margin-bottom: 18px;">
+        <strong>{clientDownloadOverview.compatibleImportNote.title}：</strong>
+        {clientDownloadOverview.compatibleImportNote.summary}
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a
+          class="btn btn-primary"
+          href={clientDownloadOverview.officialDownloadUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          前往官方下载页（tidalfast.com）
+        </a>
+        <a class="btn btn-secondary" href="/devices/">查看详细多端支持与设备限制说明</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块14：网络体验与测速资料 -->
+  <section class="section section-surface" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">线路表现透明度</span>
+        <h2>{speedtestTransparency.heading}</h2>
+        <p class="section-lead">{speedtestTransparency.summary}</p>
+      </div>
+      <div class="grid-3">
+        {speedtestTransparency.evaluationMetrics.map((item) => (
+          <article class="card">
+            <h3 style="font-size: 17px; margin-bottom: 8px;">{item.metric}</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 0;">{item.explanation}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块15：品牌官方选购指南 -->
+  <section class="section" id="why-tidal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">官方选购指引</span>
+        <h2>{buyingGuideReasons.heading}</h2>
+        <p class="section-lead">{buyingGuideReasons.intro}</p>
+      </div>
+      <div class="grid-2">
+        {buyingGuideReasons.points.map((pt) => (
+          <article class="card">
+            <h3 style="font-size: 17px; color: var(--tidal-primary-hover); margin-bottom: 8px;">{pt.title}</h3>
+            <p style="font-size: 14.5px; color: var(--text-secondary); margin-bottom: 0;">{pt.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块16：官方使用流程 -->
+  <section class="section section-surface" id="onboarding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">快速上手流程</span>
+        <h2>如何开始使用潮汐网络加速服务？</h2>
+        <p class="section-lead">
+          从核对官网信息到完成客户端配置仅需四个清晰步骤，所有账号操作均在官方控制台完成。
+        </p>
+      </div>
+      <div class="grid-4" style="margin-bottom: 24px;">
+        {onboardingSteps.map((step) => (
+          <article class="card">
+            <span class="advantage-index">{step.step}</span>
+            <h3 style="font-size: 17px; margin-bottom: 8px;">{step.title}</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 0;">{step.description}</p>
+          </article>
+        ))}
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+        <a class="btn btn-primary" href={officialEntries.registerUrl} target="_blank" rel="noopener noreferrer">
+          注册潮汐官方账号
+        </a>
+        <a class="btn btn-secondary" href={officialEntries.purchaseUrl} target="_blank" rel="noopener noreferrer">
+          进入套餐订阅控制台
+        </a>
+        <a class="btn btn-secondary" href="/support/">查看客服支持渠道</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 模块17：用户评价 -->
+  <ReviewsFeedbackSection />
+
+  <!-- 模块18：八大核心 FAQ -->
+  <FaqSection />
+
+  <!-- 模块19：官方知识与原创文章 -->
+  <GuideCardsSection />
+</BaseLayout>

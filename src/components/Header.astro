@@ -1,0 +1,116 @@
+---
+import { brandInfo, officialEntries, primaryNav } from '../data/brand';
+
+export interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-link" href="/">
+      <img
+        class="brand-logo"
+        src={brandInfo.logoPath}
+        alt="潮汐 Tidal 徽标"
+        width="34"
+        height="34"
+        loading="eager"
+      />
+      <span class="brand-wordmark">
+        <span class="brand-name">潮汐 Tidal</span>
+        <span class="brand-sub">专业网络加速服务</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      {primaryNav.map((item) => {
+        const isCurrent = item.href === currentPath;
+        return (
+          <a
+            class="nav-link"
+            href={item.href}
+            aria-current={isCurrent ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="btn btn-primary header-auth-btn"
+        href={officialEntries.loginUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        登录 / 注册
+      </a>
+      <button
+        type="button"
+        class="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="展开或收起导航菜单"
+        id="mobile-menu-toggle"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+    <nav aria-label="移动端导航">
+      <ul class="mobile-nav-list">
+        {primaryNav.map((item) => {
+          const isCurrent = item.href === currentPath;
+          return (
+            <li>
+              <a
+                class="mobile-nav-link"
+                href={item.href}
+                aria-current={isCurrent ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <a
+      class="btn btn-secondary"
+      style="width: 100%;"
+      href={officialEntries.purchaseUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      前往控制台选购套餐
+    </a>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  if (toggleBtn && drawer) {
+    toggleBtn.addEventListener('click', () => {
+      const next = toggleBtn.getAttribute('aria-expanded') !== 'true';
+      toggleBtn.setAttribute('aria-expanded', String(next));
+      drawer.classList.toggle('is-open', next);
+    });
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        drawer.classList.remove('is-open');
+      });
+    });
+  }
+</script>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title-4 desc-4">
+  <title id="title-4">VPN与代理连接概念示意图</title>
+  <desc id="desc-4">对比传统全隧道 VPN 与基于规则分流的现代加密代理加速服务在工作层级、分流方式与适用场景上的差异</desc>
+  <rect width="800" height="420" rx="16" fill="#f5f7fa"/>
+  <rect x="24" y="24" width="752" height="372" rx="12" fill="#ffffff" stroke="#d9e1ea" stroke-width="1.5"/>
+  <text x="52" y="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#113264">传统 VPN 与现代代理网络加速服务的架构区别</text>
+  <text x="52" y="88" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">理解不同网络接入方式的技术边界，按真实应用需求选择合适工具</text>
+
+  <rect x="52" y="118" width="332" height="248" rx="12" fill="#f5f7fa" stroke="#d9e1ea" stroke-width="1.5"/>
+  <text x="76" y="152" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#202020">传统 VPN（虚拟专用网络）</text>
+  <line x1="76" y1="168" x2="360" y2="168" stroke="#d9e1ea" stroke-width="1"/>
+  <text x="76" y="198" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#1565ad">• 工作层级与隧道机制</text>
+  <text x="86" y="220" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">通常建立虚拟网卡，在系统网络层接管全部流量</text>
+  <text x="76" y="254" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#1565ad">• 路由与日常访问影响</text>
+  <text x="86" y="276" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">若无精细路由表，境内本地服务也可能被绕道转发</text>
+  <text x="76" y="310" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#1565ad">• 典型定位</text>
+  <text x="86" y="332" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">企业内网接入（如 IPsec / OpenVPN / WireGuard）</text>
+
+  <rect x="416" y="118" width="332" height="248" rx="12" fill="#f4faff" stroke="#0d74ce" stroke-width="1.8"/>
+  <text x="440" y="152" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="17" font-weight="700" fill="#113264">现代代理加速服务（如潮汐 AnyTLS）</text>
+  <line x1="440" y1="168" x2="724" y2="168" stroke="#acd8fc" stroke-width="1"/>
+  <text x="440" y="198" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0d74ce">• 工作层级与传输协议</text>
+  <text x="450" y="220" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">基于 TLS 等现代加密代理协议与跨境专线调度</text>
+  <text x="440" y="254" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0d74ce">• 智能分流能力</text>
+  <text x="450" y="276" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">支持按域名或地区规则分流，减少不必要流量消耗</text>
+  <text x="440" y="310" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#0d74ce">• 典型定位</text>
+  <text x="450" y="332" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">跨境办公、AI 工具访问、海外影音与多端协同</text>
+</svg>

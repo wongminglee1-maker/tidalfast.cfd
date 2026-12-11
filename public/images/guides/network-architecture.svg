@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" role="img" aria-labelledby="title-3 desc-3">
+  <title id="title-3">国际网络连接原理示意图</title>
+  <desc id="desc-3">展示本地终端、运营商接入网、跨境传输通道（含IEPL专线规划）、境外落地节点与目标服务五段传输链路</desc>
+  <rect width="800" height="420" rx="16" fill="#f5f7fa"/>
+  <rect x="24" y="24" width="752" height="372" rx="12" fill="#ffffff" stroke="#d9e1ea" stroke-width="1.5"/>
+  <text x="52" y="64" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#113264">端到端国际网络连接五段链路原理</text>
+  <text x="52" y="88" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" fill="#5b6470">实际延迟与稳定性受全部五个环节共同制约，理解链路构成有助于客观排查连接问题</text>
+
+  <rect x="44" y="136" width="124" height="122" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <text x="106" y="166" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#113264">1. 用户终端</text>
+  <text x="106" y="194" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">桌面 / 移动设备</text>
+  <text x="106" y="216" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">客户端加密</text>
+  <text x="106" y="236" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">分流规则匹配</text>
+
+  <path d="M172 197 L194 197" stroke="#0d74ce" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="198" y="136" width="124" height="122" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <text x="260" y="166" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#113264">2. 本地接入网</text>
+  <text x="260" y="194" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">家庭宽带 / 5G</text>
+  <text x="260" y="216" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">运营商首跳</text>
+  <text x="260" y="236" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">信号与拥塞影响</text>
+
+  <path d="M326 197 L348 197" stroke="#0d74ce" stroke-width="2.5"/>
+
+  <rect x="352" y="122" width="136" height="150" rx="10" fill="#1565ad"/>
+  <text x="420" y="156" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#ffffff">3. 跨境传输通道</text>
+  <text x="420" y="186" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#e1efff">IEPL 专线 / 骨干网</text>
+  <text x="420" y="210" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#e1efff">AnyTLS 加密隧道</text>
+  <text x="420" y="234" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#d5efff">减少常规公网绕行</text>
+
+  <path d="M492 197 L514 197" stroke="#0d74ce" stroke-width="2.5"/>
+
+  <rect x="518" y="136" width="114" height="122" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <text x="575" y="166" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#113264">4. 境外落地节点</text>
+  <text x="575" y="194" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">区域调度出口</text>
+  <text x="575" y="216" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">协议解封转发</text>
+  <text x="575" y="236" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">多地区路由匹配</text>
+
+  <path d="M636 197 L658 197" stroke="#0d74ce" stroke-width="2.5"/>
+
+  <rect x="662" y="136" width="96" height="122" rx="10" fill="#f4faff" stroke="#acd8fc" stroke-width="1.5"/>
+  <text x="710" y="166" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#113264">5. 目标服务</text>
+  <text x="710" y="194" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#202020">AI / 办公 / 影音</text>
+  <text x="710" y="216" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">平台风控与</text>
+  <text x="710" y="236" text-anchor="middle" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">地区策略校验</text>
+
+  <rect x="44" y="298" width="714" height="70" rx="8" fill="#edf1f5"/>
+  <text x="64" y="326" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="13" font-weight="700" fill="#113264">关键工程认知：延迟（ms）≠ 带宽（Mbps）</text>
+  <text x="64" y="350" font-family="PingFang SC, Microsoft YaHei, Noto Sans SC, sans-serif" font-size="12" fill="#5b6470">延迟决定交互响应快慢（如网页对话与远程终端），带宽决定单位时间吞吐量（如高清视频与镜像下载）；两者受距离与拥塞共同影响。</text>
+</svg>

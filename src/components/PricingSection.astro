@@ -1,0 +1,232 @@
+---
+import { officialEntries } from '../data/brand';
+import {
+  billingCycles,
+  formatUnitCost,
+  permanentTrafficPacks,
+  planSelectionGuide,
+  pricingVerificationNote,
+  subscriptionPlans
+} from '../data/plans';
+
+export interface Props {
+  showExtendedAnalysis?: boolean;
+}
+
+const { showExtendedAnalysis = true } = Astro.props;
+---
+
+<section class="section section-surface" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">官方套餐与资费</span>
+      <h2>潮汐机场套餐价格与订阅方案</h2>
+      <p class="section-lead">
+        以下为潮汐 Tidal 官方确认在售的 Air、Plus、Pro 周期订阅套餐及 128G / 256G / 512G 永久流量包方案，全部支持 AnyTLS 加密传输技术。
+      </p>
+    </div>
+
+    <div class="billing-tabs" role="group" aria-label="切换订阅计费周期">
+      {billingCycles.map((cycle) => (
+        <button
+          type="button"
+          class="billing-tab"
+          data-cycle-btn={cycle.id}
+          aria-pressed={cycle.id === 'yearly' ? 'true' : 'false'}
+        >
+          {cycle.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid-3" id="subscription-cards" style="margin-bottom: 36px;">
+      {subscriptionPlans.map((plan) => {
+        const defaultPrice = plan.prices.yearly;
+        return (
+          <article
+            class={`pricing-card ${plan.featured ? 'is-featured' : ''}`}
+            data-plan-id={plan.id}
+            data-prices={JSON.stringify(plan.prices)}
+          >
+            {plan.badgeText && <span class="plan-badge">{plan.badgeText}</span>}
+            <div>
+              <h3>{plan.name}</h3>
+              <p class="plan-tagline">{plan.tagline}</p>
+
+              <div class="plan-price-block">
+                <div class="plan-price-amount" data-price-monthly>
+                  ¥{defaultPrice.monthlyEquivalentCny.toFixed(2)}<span style="font-size: 16px; font-weight: 500;"> / 月</span>
+                </div>
+                <div class="plan-subnote" data-price-detail>
+                  年付总价 ¥{defaultPrice.totalPriceCny.toFixed(2)}（月付原价累计 ¥{defaultPrice.originalPriceCny?.toFixed(2)}）
+                </div>
+              </div>
+
+              <ul class="plan-specs">
+                <li>流量配额：{plan.trafficDisplay}</li>
+                <li>速率限制：{plan.speedDisplay}</li>
+                <li>并发设备：{plan.deviceLimitDisplay}</li>
+              </ul>
+
+              <ul class="plan-features">
+                {plan.features.map((feat) => (
+                  <li>• {feat}</li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              class={`btn ${plan.featured ? 'btn-white' : 'btn-primary'}`}
+              style="width: 100%;"
+              href={officialEntries.purchaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {plan.ctaLabel}（前往控制台）
+            </a>
+          </article>
+        );
+      })}
+    </div>
+
+    <h3 style="margin-bottom: 14px;">不限时永久流量包（一次购买，用完前持续有效）</h3>
+    <div class="grid-3" style="margin-bottom: 28px;">
+      {permanentTrafficPacks.map((pack) => (
+        <article class={`pricing-card ${pack.featured ? 'is-featured' : ''}`}>
+          {pack.badgeText && <span class="plan-badge">{pack.badgeText}</span>}
+          <div>
+            <h3>{pack.name}</h3>
+            <p class="plan-tagline">{pack.validity}</p>
+            <div class="plan-price-block">
+              <div class="plan-price-amount">
+                ¥{pack.priceCny.toFixed(2)}<span style="font-size: 15px; font-weight: 500;"> / 永久</span>
+              </div>
+              <div class="plan-subnote">
+                折合单位成本：约 {formatUnitCost(pack.priceCny, pack.trafficGb)}
+              </div>
+            </div>
+
+            <ul class="plan-specs">
+              <li>总流量：{pack.trafficDisplay}</li>
+              <li>速率限制：{pack.speedDisplay}</li>
+              <li>并发设备：{pack.deviceLimitDisplay}</li>
+            </ul>
+
+            <p style="font-size: 13.5px; margin-bottom: 16px;">{pack.summary}</p>
+          </div>
+
+          <a
+            class={`btn ${pack.featured ? 'btn-white' : 'btn-secondary'}`}
+            style="width: 100%;"
+            href={officialEntries.purchaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            选购 {pack.name}
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="notice-box" style="margin-bottom: 36px;">
+      <strong>计费与核实说明：</strong>
+      {pricingVerificationNote}
+    </div>
+
+    {showExtendedAnalysis && (
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px;">
+        <div id="plan-selection" style="min-width: 0;">
+          <h2 style="margin-bottom: 10px;">如何选择适合自己的潮汐套餐？</h2>
+          <p class="section-lead" style="margin-bottom: 20px;">
+            围绕日常轻量使用、长期办公订阅、高频家庭共享与间歇备用需求，提供以下客观匹配建议。
+          </p>
+          <div class="grid-2">
+            {planSelectionGuide.map((item) => (
+              <article class="card">
+                <h3 style="font-size: 17px; color: var(--tidal-primary); margin-bottom: 6px;">{item.scenario}</h3>
+                <p style="font-weight: 700; font-size: 14.5px; margin-bottom: 8px;">{item.recommendation}</p>
+                <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 0;">{item.detail}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div id="cost-analysis" style="min-width: 0;">
+          <h2 style="margin-bottom: 10px;">潮汐网络加速套餐的流量成本与使用价值</h2>
+          <p class="section-lead" style="margin-bottom: 20px;">
+            下表依据 tidalfast.com 官方公布的各周期实际价格与流量配额计算得出，即使在禁用 JavaScript 环境下也可完整查阅全周期报价。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>套餐名称</th>
+                  <th>月度流量</th>
+                  <th>月付总价 / 单价</th>
+                  <th>季付总价 / 月均</th>
+                  <th>年付总价 / 月均</th>
+                  <th>两年付 / 三年付总价</th>
+                  <th>年付每 GB 成本</th>
+                </tr>
+              </thead>
+              <tbody>
+                {subscriptionPlans.map((plan) => (
+                  <tr>
+                    <td><strong>{plan.name}</strong>（{plan.tagline}）</td>
+                    <td>{plan.trafficDisplay}</td>
+                    <td>¥{plan.prices.monthly.totalPriceCny.toFixed(2)}（{formatUnitCost(plan.prices.monthly.totalPriceCny, plan.monthlyTrafficGb)}）</td>
+                    <td>¥{plan.prices.quarterly.totalPriceCny.toFixed(2)}（¥{plan.prices.quarterly.monthlyEquivalentCny.toFixed(2)}/月）</td>
+                    <td>¥{plan.prices.yearly.totalPriceCny.toFixed(2)}（¥{plan.prices.yearly.monthlyEquivalentCny.toFixed(2)}/月）</td>
+                    <td>¥{plan.prices.biennial.totalPriceCny.toFixed(2)} / ¥{plan.prices.triennial.totalPriceCny.toFixed(2)}</td>
+                    <td><strong>{formatUnitCost(plan.prices.yearly.monthlyEquivalentCny, plan.monthlyTrafficGb)}</strong></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  const cycleLabels = {
+    monthly: '月付总价',
+    quarterly: '季付总价',
+    yearly: '年付总价',
+    biennial: '两年付总价',
+    triennial: '三年付总价'
+  };
+
+  const buttons = document.querySelectorAll('[data-cycle-btn]');
+  const cards = document.querySelectorAll('#subscription-cards [data-plan-id]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cycle = btn.getAttribute('data-cycle-btn');
+      if (!cycle) return;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      cards.forEach((card) => {
+        const raw = card.getAttribute('data-prices');
+        if (!raw) return;
+        const prices = JSON.parse(raw);
+        const info = prices[cycle];
+        if (!info) return;
+        const monthlyEl = card.querySelector('[data-price-monthly]');
+        const detailEl = card.querySelector('[data-price-detail]');
+        if (monthlyEl) {
+          monthlyEl.innerHTML = `¥${info.monthlyEquivalentCny.toFixed(2)}<span style="font-size: 16px; font-weight: 500;"> / 月</span>`;
+        }
+        if (detailEl) {
+          const label = cycleLabels[cycle as keyof typeof cycleLabels] || '周期总价';
+          if (cycle === 'monthly') {
+            detailEl.textContent = `${label} ¥${info.totalPriceCny.toFixed(2)}（按月灵活订阅）`;
+          } else {
+            detailEl.textContent = `${label} ¥${info.totalPriceCny.toFixed(2)}（比按月原价省 ¥${info.savingsCny.toFixed(2)}）`;
+          }
+        }
+      });
+    });
+  });
+</script>
